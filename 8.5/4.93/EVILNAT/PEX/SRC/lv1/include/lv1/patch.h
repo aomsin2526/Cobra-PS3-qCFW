@@ -15,31 +15,34 @@
 
 #ifdef USE_LV1_PEEK_POKE
 
+extern void qcfw_lv1_cfw_peek(uint64_t addr, uint64_t* outVal);
+extern void qcfw_lv1_cfw_poke(uint64_t addr, uint64_t val);
+
 static INLINE u8 lv1_peekb(u64 addr)
 {
 	u64 val;	
-	lv1_cfw_peek(addr, &val);	
+	qcfw_lv1_cfw_peek(addr, &val);	
 	return (val >> 56);
 }
 
 static INLINE u16 lv1_peekh(u64 addr)
 {
 	u64 val;	
-	lv1_cfw_peek(addr, &val);	
+	qcfw_lv1_cfw_peek(addr, &val);	
 	return (val >> 48);
 }
 
 static INLINE u32 lv1_peekw(u64 addr)
 {
 	u64 val;	
-	lv1_cfw_peek(addr, &val);	
+	qcfw_lv1_cfw_peek(addr, &val);	
 	return (val >> 32);
 }
 
 static INLINE u64 lv1_peekd(u64 addr)
 {
 	u64 val;	
-	lv1_cfw_peek(addr, &val);	
+	qcfw_lv1_cfw_peek(addr, &val);	
 	return val;
 }
 
@@ -47,38 +50,40 @@ static INLINE void lv1_pokeb(u64 addr, u8 value)
 {
 	u64 val;
 	
-	lv1_cfw_peek(addr, &val);
+	qcfw_lv1_cfw_peek(addr, &val);
 	val = (val & 0xFFFFFFFFFFFFFFULL) | ((u64)value << 56);
 	
-	lv1_cfw_poke(addr, val);
+	qcfw_lv1_cfw_poke(addr, val);
 }
 
 static INLINE void lv1_pokeh(u64 addr, u16 value)
 {
 	u64 val;
 	
-	lv1_cfw_peek(addr, &val);
+	qcfw_lv1_cfw_peek(addr, &val);
 	val = (val & 0xFFFFFFFFFFFFULL) | ((u64)value << 48);
 	
-	lv1_cfw_poke(addr, val);
+	qcfw_lv1_cfw_poke(addr, val);
 }
 
 static INLINE void lv1_pokew(u64 addr, u32 value)
 {
 	u64 val;
 	
-	lv1_cfw_peek(addr, &val);
+	qcfw_lv1_cfw_peek(addr, &val);
 	val = (val & 0xFFFFFFFFULL) | ((u64)value << 32);
 	
-	lv1_cfw_poke(addr, val);
+	qcfw_lv1_cfw_poke(addr, val);
 }
 
 static INLINE void lv1_poked(u64 addr, u64 value)
 {
-	lv1_cfw_poke(addr, value);
+	qcfw_lv1_cfw_poke(addr, value);
 }
 
 #else
+
+#error not supported!!!
 
 static INLINE u8 lv1_peekb(u64 addr)
 {
