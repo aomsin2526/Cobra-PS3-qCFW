@@ -340,36 +340,6 @@ void do_patch32(uint64_t addr, uint32_t patch)
     clear_icache((void *)addr, 4);
 }
 
-// some idiot uses lv1 peek/poke for lv2 peek/poke instead
-
-void qcfw_lv1_cfw_peek(uint64_t addr, uint64_t* outVal)
-{
-    if (addr >= 0x8000000008000000ULL)
-    {
-        addr -= 0x8000000;
-
-        DPRINTF("qcfw_lv1_cfw_peek lv2, 0x%llx\n", (long long unsigned int)addr);
-        *outVal = *((const uint64_t*)addr);
-        return;
-    }
-
-    lv1_cfw_peek(addr, outVal);
-}
-
-void qcfw_lv1_cfw_poke(uint64_t addr, uint64_t val)
-{
-    if (addr >= 0x8000000008000000ULL)
-    {
-        addr -= 0x8000000;
-
-        DPRINTF("qcfw_lv1_cfw_poke lv2, 0x%llx\n", (long long unsigned int)addr);
-        *((uint64_t*)addr) = val;
-        return;
-    }
-
-    lv1_cfw_poke(addr, val);
-}
-
 void qcfw_init()
 {
     DPRINTF("qcfw_init()\n");
